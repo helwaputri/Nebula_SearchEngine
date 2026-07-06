@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NebulaIR | Discover Knowledge Beyond Keywords</title>
+    <meta
+      name="description"
+      content="NebulaIR adalah search engine berbasis browser untuk menemukan dokumen informatika secara cepat dan intuitif."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css?v=20260707" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero-card">
+        <div class="hero-top">
+          <div class="hero-content">
+            <h1 class="hero-tagline">Nebula_IR</h1>
+
+            <p class="hero-copy">
+              Temukan dokumen informatika yang relevan dengan pencarian cepat,
+              modern, dan mudah dibaca.
+            </p>
+          </div>
+          <button id="themeToggle" class="theme-toggle" type="button">Dark Mode</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="search-section" aria-labelledby="searchHeading">
+          <h2 id="searchHeading" class="section-title">Cari Pengetahuan</h2>
+          <form id="searchForm" class="search-form">
+            <div class="input-shell">
+              <label class="sr-only" for="searchInput">Kata kunci pencarian</label>
+              <input
+                id="searchInput"
+                name="query"
+                type="search"
+                placeholder="Cari topik, konsep, atau teknologi"
+                autocomplete="off"
+              />
+              <ul id="suggestionsList" class="suggestions-list" hidden></ul>
+            </div>
+
+            <label class="sr-only" for="categoryFilter">Filter kategori</label>
+            <select id="categoryFilter" name="category">
+              <option value="all">Semua kategori</option>
+            </select>
+
+            <button class="primary-btn" type="submit">Cari</button>
+            <button id="resetButton" class="secondary-btn" type="button">Reset</button>
+          </form>
+
+          <div class="history-panel">
+            <div class="history-header">
+              <h3>Riwayat Pencarian</h3>
+              <button id="clearHistoryButton" class="history-clear" type="button">Hapus</button>
+            </div>
+            <ul id="searchHistoryList" class="history-list"></ul>
+          </div>
+
+          <div class="stats-grid" aria-label="Informasi pencarian">
+            <div class="stat-card">
+              <span class="stat-label">Total dokumen</span>
+              <strong id="totalDocuments">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Jumlah hasil</span>
+              <strong id="resultCount">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Jumlah term query</span>
+              <strong id="queryTermCount">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Lama pencarian</span>
+              <strong id="searchTime">0.000 s</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="algorithm-section" aria-labelledby="algorithmHeading">
+          <div class="algorithm-card">
+            <div class="algorithm-card-header">
+              <h3 id="algorithmHeading">Cara kerja pencarian</h3>
+              <p>Sistem ini mencari dokumen yang paling relevan dengan pendekatan Information Retrieval sederhana.</p>
+            </div>
+            <div class="algorithm-grid">
+              <article class="algorithm-item">
+                <strong>1. Preprocessing</strong>
+                <p>Teks dibagi menjadi token, diubah ke huruf kecil, kata umum dibuang, dan kata dasar dipersingkat.</p>
+              </article>
+              <article class="algorithm-item">
+                <strong>2. TF-IDF</strong>
+                <p>Setiap kata diberi bobot berdasarkan seberapa sering muncul di dokumen dan seberapa unik kata tersebut.</p>
+              </article>
+              <article class="algorithm-item">
+                <strong>3. Cosine Similarity</strong>
+                <p>Dokumen dan query dibandingkan sebagai vektor untuk menghitung tingkat kesamaan.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="results-section" aria-labelledby="resultsHeading">
+          <div class="results-header">
+            <h2 id="resultsHeading">Hasil Pencarian</h2>
+            <p id="resultsSummary">Menampilkan seluruh dokumen yang tersedia.</p>
+          </div>
+          <div id="resultsContainer" class="results-container" aria-live="polite"></div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Designed for fast discovery and clear learning.</p>
+      </footer>
+    </div>
+
+    <script src="js/data.js?v=20260707"></script>
+    <script src="js/script.js?v=20260707"></script>
+  </body>
+</html>
